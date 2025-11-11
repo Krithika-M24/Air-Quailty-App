@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PM2.5 Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Air Quality PM2.5 Predictor</h1>
+        <form method="POST">
+            <input type="number" name="pm10" placeholder="PM10" required>
+            <input type="number" name="o3" placeholder="Ozone (O₃)" required>
+            <input type="number" name="no2" placeholder="Nitrogen Dioxide (NO₂)" required>
+            <input type="number" name="so2" placeholder="Sulfur Dioxide (SO₂)" required>
+            <input type="number" name="co" placeholder="Carbon Monoxide (CO)" required>
+            <input type="number" name="month" placeholder="Month (1–12)" required>
+            <input type="number" name="weekday" placeholder="Weekday (0=Mon, 6=Sun)" required>
+            <input type="number" name="year" placeholder="Year (e.g. 2024)" required>
+            <button type="submit">Predict PM2.5</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result-box">
+                <h3>🌫️ Predicted PM2.5 Level: {{ prediction }}</h3>
+                <h3>📊 Air Quality Category: {{ category }}</h3>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
